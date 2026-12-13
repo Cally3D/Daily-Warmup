@@ -58,6 +58,18 @@ behind a trusted HTTPS reverse proxy. The Docker image uses placeholder
 connection strings during build only; deployment must provide both real Neon
 URLs at runtime.
 
+### Netlify environment variables
+
+Set these variables for the production runtime and trigger a new deploy after
+changing them:
+
+- `AUTH_SECRET`: a unique random secret of at least 32 characters.
+- `DATABASE_URL`: the pooled Neon connection string used by the running app.
+- `DATABASE_URL_UNPOOLED`: the direct Neon connection string used by migrations.
+
+The Auth.js config explicitly trusts Netlify's reverse proxy. `AUTH_URL` is not
+required for Auth.js v5 because it derives the host from the request.
+
 ## Checks
 
 ```sh

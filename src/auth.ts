@@ -13,6 +13,9 @@ declare module "next-auth" {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Netlify terminates the public request before forwarding it to Next.js.
+  // Explicitly trust that proxy so Auth.js can derive the callback URL.
+  trustHost: true,
   pages: {
     signIn: "/login",
   },
