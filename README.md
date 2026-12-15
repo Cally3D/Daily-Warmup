@@ -3,6 +3,8 @@
 A calm, responsive to-do app for keeping personal lists and tasks together. Each
 account has private lists; items can be added, edited, checked off, and removed.
 
+Live demo: [dailyzz.netlify.app](https://dailyzz.netlify.app/)
+
 ## Stack
 
 - Next.js App Router, React, and TypeScript
